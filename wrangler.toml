@@ -8,5 +8,5 @@ compatibility_flags = ["nodejs_compat"]
 [[d1_databases]]
 binding = "DB"
 database_name = "tocador"
-database_id = "PENDIENTE"
+database_id = "e4f418e0-b9ac-41e8-9aaa-99dd40d2841c"
 migrations_dir = "migrations"
