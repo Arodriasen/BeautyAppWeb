@@ -80,14 +80,32 @@ Queda en **https://beautyappweb.pages.dev** — de momento la API responde "Sin 
 
 ### Proteger con Cloudflare Access (entrar con un código por email)
 
-En https://one.dash.cloudflare.com (Zero Trust; la primera vez pide elegir un nombre de equipo, plan **Free**):
+`pages.dev` no es un dominio tuyo, así que no vale "Add an application" de Zero Trust: se hace desde el proyecto
+(requiere haber hecho ya el primer `npm run deploy`).
 
-1. **Access → Applications → Add an application → Self-hosted.**
-2. Nombre: `Tocador`. Dominios: `beautyappweb.pages.dev` y otro con `*.beautyappweb.pages.dev` (las vistas previas).
-3. Duración de la sesión: **1 month** (para no pedir el código cada dos por tres).
-4. Política: *Allow*, regla **Emails** → tu correo y el de ella. Método de entrada: **One-time PIN**.
-5. Guarda y copia el **Application Audience (AUD) Tag** (en la ficha de la aplicación).
-6. Tu dominio de equipo es `https://<nombre-de-equipo>.cloudflareaccess.com` (aparece en Settings como "Team domain").
+**A. Activar la protección**
+
+1. https://dash.cloudflare.com → **Workers & Pages** → **beautyappweb**.
+2. **Settings → General → Enable access policy**. La primera vez pide nombre de equipo y plan: **Free** (puede pedir
+   tarjeta, pero no cobra). Esto protege solo las vistas previas.
+3. Pulsa **Manage** en esa política → se abre Zero Trust en **Access → Applications** → tu proyecto → **Configure**.
+4. En **Public hostname**, campo **Subdomain**: borra el `*`. Cambia el **Application name** (p. ej. `Tocador`, si no da
+   error) → **Save**. Ya protege `beautyappweb.pages.dev`.
+5. Vuelve a **Workers & Pages → beautyappweb → Settings → General → Enable access policy** para volver a proteger las
+   vistas previas. Quedan dos aplicaciones en Access.
+
+**B. En la aplicación `Tocador`** (la que no tiene `*`)
+
+- **Policies:** edita la que se creó y añade una regla **Emails** con tu correo y el de ella.
+- **Login methods / Authentication:** marca **One-time PIN** (código por email).
+- **Session Duration:** **1 month**.
+
+**C. Los dos datos para la API**
+
+- **Application Audience (AUD) Tag:** en la ficha de la aplicación `Tocador` (no el de las vistas previas).
+- **Team domain:** Zero Trust → **Settings** (nombre del equipo) → `https://<equipo>.cloudflareaccess.com`.
+
+(Los nombres de los menús de B y C pueden variar: Cloudflare cambia el panel a menudo.)
 
 Y dáselos a la API (te los pide por teclado) y vuelve a publicar:
 
