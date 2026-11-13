@@ -4,7 +4,7 @@ compatibility_date = "2026-10-01"
 compatibility_flags = ["nodejs_compat"]
 
 # Todos los datos (fotos incluidas) viven en D1: gratis y sin tarjeta.
-# database_id se rellena tras `npx wrangler d1 create tocador` (ver PASOS.md).
+# database_id se rellena tras `npx wrangler d1 create tocador` (ver CHULETA.md).
 [[d1_databases]]
 binding = "DB"
 database_name = "tocador"

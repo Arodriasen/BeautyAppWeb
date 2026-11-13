@@ -197,6 +197,7 @@ textarea.entrada { min-height: 140px; resize: vertical; }
 
 /* Estado de la sincronización */
 .sync { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-secondary); padding: 4px 8px; border-radius: 999px; }
+.sync.ok { color: var(--primary); }
 .sync.atencion { color: var(--caducaPronto); background: var(--caducaProntoSoft); }
 .sync.mal { color: var(--caducado); background: var(--caducadoSoft); }
 .girando { animation: girar 1s linear infinite; }
